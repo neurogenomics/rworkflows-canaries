@@ -1,0 +1,54 @@
+name: canary-bioc-s4
+
+on:
+  push:
+    branches: [fixture/canaryBiocS4]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rworkflows:
+    runs-on: ${{ matrix.config.os }}
+    name: canaryBiocS4 (${{ matrix.config.label }})
+    container: ${{ matrix.config.cont }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - label: linux-release-remotes
+            os: ubuntu-latest
+            bioc: release
+            r: auto
+            cont: ghcr.io/bioconductor/bioconductor_docker:latest
+            dep_solver: remotes
+          - label: linux-release-pak
+            os: ubuntu-latest
+            bioc: release
+            r: auto
+            cont: ghcr.io/bioconductor/bioconductor_docker:latest
+            dep_solver: pak
+          - label: linux-devel-remotes
+            os: ubuntu-latest
+            bioc: devel
+            r: auto
+            cont: ghcr.io/bioconductor/bioconductor_docker:devel
+            dep_solver: remotes
+    steps:
+      - uses: neurogenomics/rworkflows@163-v1-0-14-hardening
+        with:
+          dep_solver: ${{ matrix.config.dep_solver }}
+          run_telemetry: false
+          run_bioccheck: true
+          run_rcmdcheck: true
+          as_cran: false
+          run_vignettes: true
+          has_testthat: true
+          run_covr: false
+          run_pkgdown: false
+          run_docker: false
+          run_lintr: true
+          run_spelling: true
+          runner_os: ${{ runner.os }}
+          cache_version: canary-bioc-v1

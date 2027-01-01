@@ -1,0 +1,6 @@
+import(methods)
+importFrom(BiocGenerics, score)
+importFrom(S4Vectors, SimpleList)
+exportClasses(CanaryObj)
+export(CanaryObj)
+exportMethods(score)
