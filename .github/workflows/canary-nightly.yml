@@ -42,7 +42,7 @@ jobs:
           observed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
           url = "https://bioconductor.org/config.yaml"
-          raw = urllib.request.urlopen(url, timeout=30).read()
+          raw = subprocess.check_output(["curl", "-fsSL", url], timeout=30)
           sha256 = hashlib.sha256(raw).hexdigest()
           with open("config.yaml", "wb") as fh:
               fh.write(raw)
