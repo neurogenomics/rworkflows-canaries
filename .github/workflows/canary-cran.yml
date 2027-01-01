@@ -1,0 +1,50 @@
+name: canary-cran
+
+on:
+  push:
+    branches: [fixture/canaryCRAN]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rworkflows:
+    runs-on: ${{ matrix.config.os }}
+    name: canaryCRAN (${{ matrix.config.label }})
+    container: ${{ matrix.config.cont }}
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - label: linux-release-remotes-telemetry-noop
+            os: ubuntu-latest
+            bioc: release
+            r: auto
+            cont: ghcr.io/bioconductor/bioconductor_docker:latest
+            dep_solver: remotes
+            run_telemetry: true
+          - label: linux-release-pak
+            os: ubuntu-latest
+            bioc: release
+            r: auto
+            cont: ghcr.io/bioconductor/bioconductor_docker:latest
+            dep_solver: pak
+            run_telemetry: false
+    steps:
+      - uses: neurogenomics/rworkflows@163-v1-0-14-hardening
+        with:
+          dep_solver: ${{ matrix.config.dep_solver }}
+          run_telemetry: ${{ matrix.config.run_telemetry }}
+          run_bioccheck: false
+          run_rcmdcheck: true
+          as_cran: true
+          run_vignettes: true
+          has_testthat: true
+          run_covr: false
+          run_pkgdown: false
+          run_docker: false
+          run_lintr: true
+          run_spelling: true
+          runner_os: ${{ runner.os }}
+          cache_version: canary-cran-v1

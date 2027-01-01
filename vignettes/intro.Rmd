@@ -1,0 +1,17 @@
+---
+title: "canaryCRAN Introduction"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{canaryCRAN Introduction}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+```{r setup}
+library(canaryCRAN)
+add_nums(2, 3)
+```
