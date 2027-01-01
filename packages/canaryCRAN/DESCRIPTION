@@ -1,0 +1,21 @@
+Package: canaryCRAN
+Type: Package
+Title: Minimal Pure-R CRAN Canary Fixture for 'rworkflows'
+Version: 0.1.0
+Authors@R:
+    person(given = "Neurogenomics",
+           family = "Lab",
+           role = c("aut", "cre"),
+           email = "n.skene@imperial.ac.uk")
+Description: Minimal deterministic pure-R fixture package with zero network
+    dependencies used by neurogenomics/rworkflows-canaries to verify
+    R CMD check, testthat, vignette building, and dependency solver paths.
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr

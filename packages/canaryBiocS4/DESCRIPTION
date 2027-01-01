@@ -1,0 +1,29 @@
+Package: canaryBiocS4
+Type: Package
+Title: Minimal Bioconductor S4 Canary Fixture for 'rworkflows'
+Version: 0.99.0
+Authors@R:
+    person(given = "Neurogenomics",
+           family = "Lab",
+           role = c("aut", "cre"),
+           email = "n.skene@imperial.ac.uk")
+Description: Minimal deterministic Bioconductor S4 fixture package used by
+    neurogenomics/rworkflows-canaries to verify Bioconductor container setup,
+    S4 methods, BiocStyle vignettes, safe.directory handling, and BiocCheck.
+biocViews: Software, Infrastructure
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+Depends:
+    R (>= 4.1.0),
+    methods
+Imports:
+    BiocGenerics,
+    S4Vectors
+Suggests:
+    BiocStyle,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr

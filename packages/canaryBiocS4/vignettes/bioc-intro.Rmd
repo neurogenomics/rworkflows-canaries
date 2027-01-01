@@ -1,0 +1,27 @@
+---
+title: "canaryBiocS4 Introduction"
+package: canaryBiocS4
+output:
+  BiocStyle::html_document:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{canaryBiocS4 Introduction}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+# Overview
+
+Minimal Bioconductor S4 canary fixture for `neurogenomics/rworkflows`.
+
+```{r example}
+library(canaryBiocS4)
+obj <- CanaryObj(c(10, 20, 30))
+BiocGenerics::score(obj)
+```
+
+# Session Info
+
+```{r session-info}
+sessionInfo()
+```
